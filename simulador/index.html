@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulador Qué Tal Que</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--tinta:#15121A;--papel:#F6F0E4;--rosa:#D4006A;--marca:#FFD23F;--crema:#FFFBF3;--gris:#4A4550;--claro:#CFC8D6}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--papel);color:var(--tinta);font:16px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+body.dark{background:var(--tinta);color:var(--crema)}
+main{max-width:480px;margin:0 auto;padding:28px 20px 48px}
+section[hidden]{display:none}
+.brand{font-weight:700;font-size:14px;margin:0 0 22px}.brand a{color:inherit;text-decoration:none}.brand b{color:var(--rosa)}.dark .brand b{color:var(--marca)}
+h1,h2,h3,.h{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,9vw,42px)}h2{font-size:clamp(28px,8vw,36px)}h3{font-size:23px}
+p{margin:10px 0 0}
+.op{display:block;margin-top:14px;border-radius:20px;padding:22px 20px;text-decoration:none;color:var(--tinta);background:var(--marca)}
+.op+.op{background:var(--rosa);color:var(--crema)}.op svg{float:right;width:44px;height:44px;margin:0 0 6px 12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.op .h{font-size:28px;display:block}.op span:last-child{display:block;margin-top:8px}
+form label.q{display:block}
+form h2{min-height:2.1em;display:flex;align-items:end}
+.in{display:flex;align-items:baseline;gap:8px;border-bottom:4px solid var(--tinta);margin-top:22px;font:800 clamp(40px,13vw,56px)/1.2 "Bricolage Grotesque",sans-serif}
+.in input{border:0;background:transparent;font:inherit;color:inherit;flex:1 1 0;width:0;padding:0;outline:none}.in small{flex:none;font:500 18px "DM Sans",sans-serif}
+.in:focus-within{border-color:var(--rosa)}.in.t{font-size:38px}
+.sub{display:block;font-weight:700;margin-top:20px}.sub+.in{margin-top:0;font-size:34px}
+.help{font-size:15px;color:var(--gris);margin:12px 0 0}.dark .help{color:var(--claro)}
+.av{display:flex;gap:6px;margin-bottom:26px}.av i{flex:1;height:7px;border-radius:9px;background:rgba(21,18,26,.14)}.av i.on{background:var(--rosa)}
+.ch{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.ch button{min-height:46px;padding:10px 16px;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;font:500 16px "DM Sans",sans-serif;cursor:pointer}
+.ch button[aria-pressed=true]{background:var(--marca);color:var(--tinta);border-color:var(--marca)}form .ch button[aria-pressed=true]{background:var(--tinta);color:var(--crema);border-color:var(--tinta)}
+.err{color:var(--rosa);font-weight:700;min-height:24px;margin:10px 0 0}
+.btn{display:block;width:100%;min-height:52px;border:0;border-radius:16px;background:var(--rosa);color:var(--crema);font:700 17px/1.3 "DM Sans",sans-serif;text-align:center;padding:15px;margin-top:14px;cursor:pointer;text-decoration:none}
+.btn.out{background:transparent;color:inherit;border:2.5px solid currentColor}
+.lk{display:block;width:100%;background:none;border:0;color:inherit;font:500 16px "DM Sans",sans-serif;text-decoration:underline;min-height:44px;margin-top:8px;cursor:pointer}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--marca);outline-offset:3px}
+form button:focus-visible,#inicio a:focus-visible{outline-color:var(--tinta)}
+.big{display:inline-block;max-width:100%;background:var(--marca);color:var(--tinta);border-radius:12px;padding:6px 14px 4px;margin:14px 0 0;font-size:clamp(44px,14vw,68px)}
+.gr{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin-top:22px}.gr.s{grid-template-columns:repeat(5,minmax(0,1fr))}
+.gr i{position:relative;aspect-ratio:1;border:2px solid var(--rosa);border-radius:7px;overflow:hidden}.gr.s i{aspect-ratio:1.5}
+.gr em{position:absolute;inset:0;display:grid;place-items:center;font:700 14px "DM Sans",sans-serif;z-index:1;text-shadow:0 0 4px #15121A,0 0 4px #15121A}.gr em.l{text-shadow:none;color:var(--tinta)}
+.vida{position:relative;height:30px;border-radius:9px;background:repeating-linear-gradient(135deg,rgba(212,0,106,.75) 0 7px,rgba(212,0,106,.35) 7px 14px);overflow:hidden;margin-top:20px}.vida b,.vida u{position:absolute;inset:0 auto 0 0;background:#7BE0B0}.vida b{background:var(--marca)}
+.ext{display:flex;justify-content:space-between;font-weight:700;margin-top:6px}
+.cos{font-size:18px;margin-top:16px;color:var(--claro)}.gol{font-size:clamp(30px,9vw,38px);margin-top:44px}
+#resultado>div[hidden]{display:none}#resultado .btn{margin-top:36px}
+.pie{font-size:14px;color:var(--claro);text-align:center;margin-top:18px}
+.ls{display:flex;justify-content:center;gap:8px 24px;flex-wrap:wrap;margin-top:20px}.ls a{color:inherit;min-height:44px;display:flex;align-items:center}
+.gr b,.gr u{position:absolute;inset:0 auto 0 0;background:var(--marca);width:0}.gr u{background:#7BE0B0}
+.ley{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14.5px;margin-top:12px}.ley span::before{content:"";display:inline-block;width:13px;height:13px;border-radius:4px;margin-right:6px;vertical-align:-1px;border:2px solid var(--rosa)}.ley .z::before{background:rgba(212,0,106,.6)}.ley .a::before{background:var(--marca);border-color:var(--marca)}.ley .b::before{background:#7BE0B0;border-color:#7BE0B0}
+.fal{font-size:28px;margin-top:22px}
+.blk{margin-top:40px}.blk p{font-size:17px}
+.fij .gr{margin-top:12px}
+input[type=range]{width:100%;height:44px;accent-color:var(--rosa);margin:6px 0 0;display:block}
+.pon{font-size:36px;margin-top:12px}
+.ilu{border:2px solid var(--marca);border-radius:12px;padding:10px 14px;font-size:14.5px!important;margin-top:20px}
+.wa{background:var(--crema);color:var(--tinta);border-radius:20px;padding:20px;margin-top:40px}.wa .help{color:var(--gris)}
+.bub{background:#DCF8C6;border-radius:14px 14px 4px 14px;padding:12px 14px;font-size:15px!important;margin-top:12px;overflow-wrap:anywhere}
+details{margin-top:20px;border-top:1.5px solid currentColor;padding-top:6px}summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:24px}[open]>summary::after{content:"–"}
+details ul{margin:0;padding-left:20px;font-size:15px}details li{margin-top:6px}details a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+<p class="brand"><a href="#inicio"><b>¿</b>Qué tal que…?</a></p>
+<section id="inicio">
+  <h1>Hay fechas que llegan aunque no estemos listos.</h1>
+  <a class="op" href="#retiro-1"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 25h24M8 25a8 8 0 0 1 16 0M16 8v4M5.5 13.5l2.5 2.5M26.5 13.5L24 16"/></svg><span class="h">El día que deje de trabajar</span><span>¿Podré seguir haciendo lo que más me importa?</span></a>
+  <a class="op" href="#universidad-1"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 7L3 13l13 6 13-6-13-6zM8 16v6c2 2.500 5 3.500 8 3.500s6-1 8-3.500v-6M29 13v8"/></svg><span class="h">El día que entre a la universidad</span><span>¿Cuántos semestres tengo pagados?</span></a>
+  <a class="op" href="#salud-1"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27S4 20 4 12a6.500 6.500 0 0 1 12-3.500A6.500 6.500 0 0 1 28 12c0 8-12 15-12 15zM8 15h4l2-4 3.500 7 2-3H24"/></svg><span class="h">El día que me enferme</span><span>¿Cuánto aguanto sin trabajar?</span></a>
+  <a class="op" href="#falte-1"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15L16 5l12 10M7 13v14h18V13M16 23.500s-4-2.300-4-5a2.200 2.200 0 0 1 4-1.200 2.200 2.200 0 0 1 4 1.200c0 2.700-4 5-4 5z"/></svg><span class="h">El día que yo falte</span><span>¿Hasta cuándo seguirían igual los que quiero?</span></a>
+  <p class="help" style="margin-top:20px">No guardamos ni enviamos lo que escribas.</p>
+</section>
+<section id="paso" hidden><div class="av" id="av" aria-hidden="true"></div><form id="f" novalidate></form></section>
+<section id="resultado" hidden>
+  <div id="p-golpe"><h2 id="tit"></h2><div class="h big" id="num"></div><p class="cos" id="cos"></p><div class="h gol" id="fal"></div>
+    <a class="btn" id="b1"></a></div>
+  <div id="p-hueco"><h2 id="ht"></h2><div id="g0"></div>
+    <h3 id="qt" style="margin-top:44px"></h3><div class="ch" id="qs"></div><p class="cos" id="qr" aria-live="polite" style="min-height:3em"></p>
+    <a class="btn" id="b2">¿Y qué puedo hacer?</a></div>
+  <div id="p-sin"><h2>¿Y si en ese momento ya no estás trabajando?</h2>
+    <p class="cos" style="margin-top:18px">El IMSS o el ISSSTE te siguen atendiendo cerca de dos meses. Después, una cuenta promedio de hospital privado es de cerca de</p><div class="h big" id="sn"></div><div class="h gol" id="sf"></div>
+    <a class="btn" href="#salida">¿Y qué puedo hacer?</a></div>
+  <div id="p-salida"><div id="bj"><h2 id="jt"></h2><div class="h big" id="jn" style="font-size:clamp(34px,10.5vw,48px)"></div><p class="cos" id="jc"></p></div><div id="bm"><h2>Guarda un poco cada mes y mira qué cambia</h2>
+      <label class="h big" for="ini" id="iv" style="font-size:clamp(34px,10.5vw,48px)"></label><input type="range" id="ini" min="0" value="0" style="margin-top:22px"><div id="g1"></div>
+      <h3 id="ci" aria-live="polite" style="margin-top:28px;min-height:2.1em"></h3><p class="cos" id="es" style="min-height:3em"></p></div>
+    <div id="pap" hidden style="border-left:4px solid var(--marca);padding-left:16px;margin:28px 0 36px"><h3>Hoy mismo, y sin gastar nada</h3><p class="cos" style="margin-top:8px">Diles dónde están tus papeles y si tienes un seguro.</p></div>
+    <h2 id="wt"></h2>
+    <a class="btn" id="wl" target="_blank" rel="noopener">Platicarlo por WhatsApp</a>
+    <p class="pie">Se abre un mensaje ya escrito al 56 4413 1084. Solo llega si tú lo envías.</p>
+    <details><summary>Cómo se hizo la cuenta</summary><ul id="como"></ul>
+      <div id="dp"><label class="sub" for="pen">¿Vas a recibir pensión? Agrégala</label><div class="in" style="border-color:currentColor;font-size:30px">$<input id="pen" inputmode="numeric" autocomplete="off"><small>al mes</small></div>
+      <p style="font-size:15px">Lo que te depositarían cada mes el IMSS, el ISSSTE o tu empresa. No repitas el Afore que ya contaste.</p></div></details>
+    <details><summary>Quién está detrás</summary>
+      <p style="font-size:15px">Qué Tal Que es de Juan Luis Rodríguez Salazar, de RodSal, que se dedica a seguros y planes de ahorro. Esta página no guarda ni envía lo que escribes. Si mandas el WhatsApp, usa lo que compartas solo para platicar contigo. Para pedir que lo borre: rodsal.asesoria@gmail.com.</p></details>
+    <div class="ls"><a id="otra">Cambiar respuestas</a><a href="#inicio">Volver al inicio</a></div></div>
+  <p class="pie" id="sia" hidden>¿Falleció un familiar y no sabes si te dejó un seguro de vida? La CONDUSEF <a href="https://www.condusef.gob.mx?p=contenido&amp;idc=2865&amp;idcat=4" target="_blank" rel="noopener" style="color:inherit;font-weight:700">lo busca gratis</a>.</p>
+  <p class="pie" id="apo" hidden>¿Estás pasando por un momento difícil? No tienes que cargarlo a solas. Línea de la Vida: <a href="tel:8009112000" style="color:inherit;font-weight:700;white-space:nowrap">800 911 2000</a>. Es gratis y atienden las 24 horas. Si hay peligro en este momento, llama al <a href="tel:911" style="color:inherit;font-weight:700">911</a>.</p>
+  <p class="pie" id="ilu">Cálculo ilustrativo. No es una cotización, una promesa ni una recomendación.</p>
+</section>
+</main>
+<p id="av2" role="status" hidden style="position:fixed;left:16px;right:16px;bottom:16px;max-width:440px;margin:0 auto;background:#FFFBF0;color:#15121A;border:2px solid #15121A;border-radius:16px;padding:14px 18px;font-size:16px;font-weight:700;text-align:center;z-index:9"></p>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const num=v=>Number(String(v).replace(/\D/g,''))||0,mx=n=>'$'+Math.round(n).toLocaleString('es-MX'),pl=(n,a,b)=>n+' '+(n===1?a:b);
+const sube=n=>n<1000?Math.ceil(n/10)*10:Math.ceil(n/100)*100;
+const EDU=1.06,INF=1.04,WA='525644131084',SINDATO=85,YO=new Date().getFullYear();
+// meses → «3 años y 2 meses»; menos de un mes, en días. Siempre hacia abajo
+const dur=m=>{m+=1e-6;if(m<1)return pl(Math.floor(m*30),'día','días');const t=Math.floor(m),a=Math.floor(t/12),r=t%12;return[a?pl(a,'año','años'):'',r?pl(r,'mes','meses'):''].filter(Boolean).join(' y ')};
+// para salud, con días: «1 mes y 20 días»
+const durD=m=>{const t=Math.floor(m*30+1e-6),a=Math.floor(t/30),d=t%30;return[a?pl(a,'mes','meses'):'',d?pl(d,'día','días'):''].filter(Boolean).join(' y ')};
+// lo que falta, siempre hacia arriba para que cuadre con dur()
+const durA=m=>dur(Math.ceil(m-1e-6));
+const sem=x=>(Math.floor(x*10+1e-6)/10).toLocaleString('es-MX');
+const UNI={tec:['Tec de Monterrey',180720,'Tec de Monterrey: $180,720 por semestre, agosto a diciembre de 2026, según <a href="https://www.elimparcial.com/dinero/2026/07/17/cuanto-cuesta-estudiar-el-semestre-de-agosto-a-diciembre-de-2026-en-el-tec-de-monterrey-y-como-se-desglosan-los-pagos-de-180720-pesos-para-las-carreras-estandar-o-de-198720-pesos-en-medicina-segun-el-portal-oficial-de-la-institucion/" target="_blank" rel="noopener">El Imparcial</a>, y 9 semestres. Cambia según la carrera.'],ana:['Anáhuac México',155000,'Anáhuac México: unos $155,000 por semestre, estimado con 40 créditos más inscripción, con sus <a href="https://www.anahuac.mx/mexico/finanzas/sites/default/files/inline-files/Cuotas-licenciaturas-semestrales.pdf" target="_blank" rel="noopener">cuotas de agosto a diciembre de 2026</a>, y 9 semestres. Cambia según la carrera.'],
+ibe:['Ibero',160000,'Ibero Ciudad de México: $160,000 por semestre, el punto medio del rango de $130,000 a $190,000 que estima <a href="https://www.tusbuenasnoticias.com/noticias/educacion/2026/04/14/58944-cuanto-cuesta-estudiar-en-la-ibero" target="_blank" rel="noopener">Tus Buenas Noticias</a>, y 8 semestres. Cambia según la carrera.',8],
+ita:['ITAM',175000,'ITAM: $175,000 por semestre, el punto medio del promedio de $165,000 a $185,000 que calcula <a href="https://mextudia.com/universidades/itam/" target="_blank" rel="noopener">Mextudia</a> para 2026, y 8 semestres. Cambia según la carrera.',8],
+up:['Panamericana',150000,'Universidad Panamericana: $150,000 por semestre, el punto medio del rango de $120,000 a $180,000 que publicó <a href="https://expansion.mx/carrera/2026/06/26/mejores-universidades-privadas-de-mexico-cuestan-2-mdp" target="_blank" rel="noopener">Expansión</a> en 2026, y 9 semestres. Cambia según la carrera y el campus.'],
+sal:['La Salle',96000,'La Salle: $96,000 por semestre, según <a href="https://www.elimparcial.com/dinero/2026/05/11/estas-son-las-10-universidades-mas-costosas-de-mexico-en-2026-del-itesm-a-tecmilenio-los-costos-semestrales-oscilan-entre-79-mil-y-185-mil-pesos/" target="_blank" rel="noopener">El Imparcial</a> con datos de la ANUIES, y 9 semestres. Cambia según la carrera.'],
+uni:['UNITEC',45600,'UNITEC: $364,800 por la carrera de Derecho a precios de 2026, según <a href="https://mextudia.com/universidades/unitec" target="_blank" rel="noopener">Mextudia</a>. Sus periodos son cuatrimestres; aquí los repartimos en 8 semestres para que la cuenta se entienda. Cambia según la carrera y el campus.',8],
+unam:['UNAM',0,'La UNAM no cobra colegiatura: su cuota es de 20 centavos al año, según <a href="https://mextudia.com/universidades/unam/" target="_blank" rel="noopener">Mextudia</a>. Por eso la cuenta usa el gasto mensual que escribiste, por 6 meses cada semestre y 9 semestres.',9,1],
+ipn:['Politécnico',0,'El Politécnico es una institución pública, así que la cuenta usa el gasto mensual que escribiste, por 6 meses cada semestre y 9 semestres. No suma cuotas ni trámites.',9,1]};
+const pub=()=>!!(UNI[A.uni]&&UNI[A.uni][4]),alza=()=>pub()?INF:EDU; // en públicas la cuenta es vivir, no colegiatura
+let A={};
+// c chip · tu y yo: cómo se dice · q pregunta del costo · h ayuda · f frecuencia fija (365 al día, 12 al mes) · s qué deja fuera · n si no alcanza ni una vez · u hasta qué edad
+const SOLO='Y es solo eso. Sin casa, sin luz, sin medicinas.';
+const COSA={
+comer:{c:'Comer',tu:'Comer todos los días',yo:'comer',q:'¿Cuánto gastas al día en comer?',h:'Desayuno, comida y cena.',f:365,s:'Y es solo comer. Sin casa, sin luz, sin medicinas.',n:'Hoy no tienes pagado ni el primer día.',u:e=>`Con lo que tienes, comerías hasta los ${e} años.`},
+hijos:{c:'Ayudar a mis hijos',tu:'Ayudar a tus hijos',yo:'ayudar a mis hijos',q:'¿Con cuánto los ayudarías cada vez?',s:SOLO,n:'Hoy no podrías ayudarlos ni una vez.',u:e=>`Con lo que tienes, la última vez que los ayudarías sería a tus ${e} años.`},
+inv:{c:'Invitar a comer a quien más quiero',tu:'Invitar a comer a quien más quieres',yo:'invitar a comer a quien más quiero',q:'¿Cuánto cuesta cada invitación?',s:SOLO,n:'Hoy no tienes ni para la primera invitación.',u:e=>`Con lo que tienes, la última invitación sería a tus ${e} años.`},
+niet:{c:'Consentir a mis nietos',tu:'Consentir a tus nietos',yo:'consentir a mis nietos',q:'¿Cuánto gastarías cada vez?',h:'Aunque todavía no tengas.',s:SOLO,n:'Hoy no podrías consentirlos ni una vez.',u:e=>`Con lo que tienes, la última vez que los consentirías sería a tus ${e} años.`},
+casa:{c:'Seguir en mi casa',tu:'Seguir en tu casa',yo:'vivir en mi casa',q:'¿Cuánto cuesta al mes seguir en tu casa?',h:'Renta o mantenimiento, predial, luz, agua y gas.',f:12,s:'Y es solo tu casa. Sin comida, sin medicinas, sin gustos.',n:'Hoy no tienes pagado ni el primer mes.',u:e=>`Con lo que tienes, seguirías en tu casa hasta los ${e} años.`},
+med:{c:'Comprar mis medicinas',tu:'Comprar tus medicinas',yo:'comprar mis medicinas',q:'¿Cuánto gastarías al mes en medicinas?',h:'Si no sabes, piensa en lo que gastan tus papás.',f:12,s:'Y son solo tus medicinas. Sin casa, sin comida, sin luz.',n:'Hoy no tienes pagado ni el primer mes.',u:e=>`Con lo que tienes, las comprarías hasta los ${e} años.`},
+viaje:{c:'Viajar',tu:'Viajar',yo:'viajar',q:'¿Cuánto te cuesta cada viaje?',s:SOLO,n:'Hoy no tienes pagado ni el primer viaje.',u:e=>`Con lo que tienes, el último viaje sería a tus ${e} años.`},
+otra:{c:'Otra cosa',q:'¿Cuánto te cuesta cada vez?',s:SOLO,n:'Hoy no tienes pagada ni la primera vez.',u:e=>`Con lo que tienes, la última vez sería a tus ${e} años.`}};
+const FRE={365:['Todos los días','todos los días'],52:['Cada semana','cada semana'],12:['Cada mes','cada mes'],1:['Una vez al año','una vez al año']};
+// salud: cuenta promedio de hospital privado, AMIS ($100,852), y los meses sin trabajar que revisamos
+const HOSP=100900,MESES=3;
+const PAGA={yo:['Yo, de mi bolsa'],pub:['El IMSS o el ISSSTE'],emp:['El seguro de mi trabajo'],gmm:['Un seguro que yo pago']};
+const SUE={si:['Sí, completo'],parte:['Solo una parte'],no:['No']};
+const hosp=()=>A.paga==='yo'||A.paga==='emp',debe=()=>hosp()?Math.max(0,HOSP-A.sya):0; // debe: lo que falta para la cuenta del hospital
+// falte: chip · quién, en singular o plural · cómo se dice en primera persona
+const DEP={hijos:['Mis hijos','tus hijos',1,'mis hijos'],pareja:['Mi pareja','tu pareja',0,'mi pareja'],ambos:['Mi pareja y mis hijos','tu familia',0,'mi familia'],papas:['Mis papás','tus papás',1,'mis papás'],alguien:['Alguien más','esa persona',0,'alguien que cuenta conmigo'],nadie:['Nadie, por ahora']};
+const dep=()=>DEP[A.dep]||DEP.ambos,les=()=>dep()[2]?'les':'le',vb=(a,b)=>dep()[2]?b:a;
+const cosa=()=>A.cosa==='otra'?{...COSA.otra,tu:`«${A.otra}»`,yo:`hacer esto: «${A.otra}»`}:COSA[A.cosa]||COSA.otra;
+const mil=n=>Math.floor(n+1e-6).toLocaleString('es-MX');
+const edadEn=m=>{const t=A.ret*12+Math.floor(m+1e-6),a=Math.floor(t/12),x=t%12;return pl(a,'año','años')+(x?' y '+pl(x,'mes','meses'):'')};
+const jub=()=>A.ret!=null&&A.ret===A.edad; // ya dejó de trabajar: no hay años para juntar
+const nom=()=>A.nombre||'tu hija o hijo';
+// k: clave · q: pregunta · t: d dinero, n número, t texto, u universidad · s: atajo [texto, valor] · e: qué está mal
+const Q={retiro:[
+ {k:'edad',q:()=>'¿Cuántos años tienes?',t:'n',e:v=>v<18||v>85?'Escribe una edad de 18 a 85.':''},
+ {k:'ret',q:()=>'¿A qué edad te gustaría dejar de trabajar?',t:'n',s:()=>A.edad>=50?['Ya dejé de trabajar',A.edad]:null,e:v=>A.edad>=50?(v<A.edad?'Si ya dejaste de trabajar, elige la opción de abajo.':v>95?'Escribe una edad de hasta 95.':''):v<=A.edad?'Debe ser mayor que tu edad de hoy.':v>95?'Escribe una edad de hasta 95.':''},
+ {k:'cosa',q:()=>jub()?'¿Qué te dolería más tener que dejar de hacer?':'Cuando ya no trabajes, ¿qué te dolería más no poder hacer?',h:'Elige una sola cosa.',t:'c'},
+ {k:'cu',q:()=>cosa().q,h:()=>cosa().h||'A precios de hoy.',t:'d',e:v=>v<=0?'Escribe cuánto te cuesta.':''},
+ {k:'fre',q:()=>'¿Cada cuándo te gustaría hacerlo?',t:'c'},
+ {k:'ya',q:()=>jub()?'¿Cuánto tienes guardado para vivir?':'¿Cuánto tienes guardado para ese día?',h:()=>jub()?'Tu ahorro y lo que te quede de tu Afore.':'Tu Afore y el ahorro que de verdad no vas a tocar.',p:'¿No sabes en qué Afore estás? Pregúntale a la CONSAR: <a href="tel:5513285000" style="color:inherit;font-weight:700;white-space:nowrap">55 1328 5000</a>, o en <a href="https://www.aforeweb.com.mx" target="_blank" rel="noopener" style="color:inherit;font-weight:700">aforeweb.com.mx</a>.',t:'d',s:['Hoy, nada',0]},
+ {k:'vida',q:()=>'¿Hasta qué edad quieres que te alcance?',h:'Piensa en los más longevos de tu familia.',t:'n',s:['No sé',SINDATO],e:v=>v<=A.ret?`Debe ser mayor que ${A.ret}${jub()?'':', la edad en que dejas de trabajar'}.`:v>110?'Escribe una edad de hasta 110.':''},
+ {k:'mes',q:()=>'¿Cuánto cuesta un mes completo de tu vida?',h:()=>'Casa, comida, luz, medicinas, gustos. Todo.'+(jub()?' Si recibes pensión, escribe solo lo que no te cubre.':''),t:'d',e:v=>v<=0?'Escribe cuánto gastas al mes.':''}],
+universidad:[
+ {k:'nombre',q:()=>'¿Cómo se llama tu hija o hijo?',h:'Si tienes más de uno, empieza con quien quieras.',t:'t',s:['Prefiero no decirlo','']},
+ {k:'hedad',q:()=>`¿Cuántos años tiene ${nom()}?`,h:'Si todavía no cumple uno, escribe 0.',t:'n',e:v=>v>17?'Esta cuenta es para menores de 18.':''},
+ {k:'uni',q:()=>`¿Dónde te gustaría que estudie ${nom()}?`,t:'u'},
+ {k:'hya',q:()=>'¿Cuánto tienes guardado solo para eso?',t:'d',s:['Hoy, nada',0]}]};
+Q.salud=[
+ {k:'paga',q:()=>'Si mañana te hospitalizan, ¿quién paga?',t:'c'},
+ {k:'sya',q:()=>({yo:'¿Cuánto podrías juntar hoy para pagarlo, sin pedir prestado?',emp:'¿Y si ya no trabajaras ahí? ¿Cuánto podrías juntar para un hospital, sin pedir prestado?'})[A.paga]||'¿Cuánto tienes guardado para vivir mientras te recuperas?',h:()=>({pub:'Te atienden sin cobrarte, pero tus gastos siguen aunque no puedas trabajar.',gmm:'Tu seguro ayuda con el hospital, pero tus gastos siguen aunque no puedas trabajar.'})[A.paga]||'Solo lo que tendrías a la mano en unos días.',t:'d',s:['Hoy, nada',0]},
+ {k:'gas',q:()=>'¿Cuánto cuesta un mes de tu vida?',h:'Casa, comida, luz, escuelas, deudas. Todo.',t:'d',e:v=>v<=0?'Escribe cuánto gastas al mes.':''},
+ {k:'sue',q:()=>'Si dejas de trabajar unos meses, ¿te siguen pagando?',t:'c'}];
+Q.falte=[
+ {k:'dep',q:()=>'¿Quién cuenta contigo para vivir?',t:'c'},
+ {k:'fmes',q:()=>'¿Cuánto pones tú cada mes para su vida?',h:'Casa, comida, escuela, salud. Lo que hoy sale de ti.',t:'d',e:v=>v<=0?'Escribe cuánto pones al mes.':''},
+ {k:'fan',q:()=>`¿Por cuántos años quieres que no ${les()} falte nada?`,h:()=>({hijos:'Piensa en cuánto tiempo falta para que se independicen.',ambos:'Piensa en cuánto tiempo falta para que tus hijos se independicen.',pareja:'Piensa en cuánto tiempo necesitaría para reorganizarse con un solo ingreso.',papas:'Piensa en acompañarlos toda su vida. Un aproximado está bien.'})[A.dep]||'Un aproximado está bien.',t:'n',e:v=>v<1||v>60?'Escribe de 1 a 60 años.':''},
+ {k:'fya',q:()=>`Si un día faltas, ¿cuánto dinero ${les()} quedaría?`,h:'Tus ahorros y tu seguro de vida, si tienes. La casa donde viven no la cuentes.',t:'d',s:['Hoy, nada',0]}];
+let T='',N=0,R=null,quien=-1;
+
+function cuenta(t,c){ // c: aportación al mes. u: unidades (años o semestres); base y más: cuántas cubre
+  if(t==='retiro'){const g=Math.max(0,A.mes-(jub()?0:A.pen||0)),años=A.vida-A.ret,n=A.ret-A.edad,tot=años*12;
+    const base=g?Math.min(tot,A.ya/g):tot,mas=g?Math.min(tot-base,c*12*n/g):0;
+    return{n,u:años,base:base/12,mas:mas/12,falta:tot-base,g,full:n?(tot-base)*g/n/12:0,atraso:g?c*12/g:0}}
+  if(t==='falte'){const tot=A.fan*12,base=Math.min(tot,A.fya/A.fmes);return{n:1,u:A.fan,base:base/12,mas:0,falta:(tot-base)/12,full:0}}
+  if(t==='salud'){const g=Math.max(0,A.gas-(A.sue==='si'?A.gas:A.sue==='parte'?A.rec:0)),hay=A.paga==='yo'?Math.max(0,A.sya-HOSP):A.sya;
+    const base=g?Math.min(MESES,hay/g):MESES,mas=g?Math.min(MESES-base,c*12/g):0;
+    return{n:1,u:MESES,base,mas,falta:MESES-base,g,full:(MESES-base)*g/12}}
+  const n=18-A.hedad,sm=A.sem*(alza()/INF)**n,base=Math.min(A.sems,A.hya/sm),mas=Math.min(A.sems-base,c*12*n/sm);
+  return{n,u:A.sems,base,mas,falta:A.sems-base,sm,full:(A.sems-base)*sm/n/12,atraso:c*12/sm};
+}
+const cuadros=(r)=>T==='falte'?`<div class="vida" role="img" aria-label="Tiempo cubierto: ${dur(r.base*12)} de ${pl(A.fan,'año','años')}"><b style="width:${r.base/r.u*100}%"></b></div><div class="ext"><span>El día que faltes</span><span>${pl(A.fan,'año','años')} después</span></div>`:T==='retiro'?`<div class="vida" role="img" aria-label="Tu dinero alcanza hasta los ${edadEn((r.base+r.mas)*12)}"><u style="width:${(r.base+r.mas)/r.u*100}%"></u><b style="width:${r.base/r.u*100}%"></b></div><div class="ext"><span>${A.ret} años</span><span>${A.vida} años</span></div>`:`<div class="gr s" role="img" ${T==='salud'?'style="grid-template-columns:repeat(3,1fr)" aria-label="Meses cubiertos sin trabajar"':'aria-label="Semestres pagados y por pagar"'}>${Array.from({length:r.u},(_,i)=>{const a=Math.max(0,Math.min(1,r.base-i)),b=Math.max(0,Math.min(1,r.base+r.mas-i));return`<i><u style="width:${b*100}%"></u><b style="width:${a*100}%"></b><em class="${b>.6?'l':''}">${T==='salud'?`Mes ${i+1}`:`${i+1}°`}</em></i>`}).join('')}</div>`;
+
+const QUIEN={retiro:['¿Quién pagaría esos años?',[
+  ['Mis hijos',r=>`Tendrían que darte ${mx(r.g)} al mes, además de pagar su propia vida. ¿Ya lo platicaron?`],
+  ['Mi pareja',()=>'¿Y si también quiere dejar de trabajar?'],
+  [()=>jub()?'Volvería a trabajar':'Seguiría trabajando',()=>`Hasta los ${A.vida}. ¿Tu salud estaría de acuerdo?`],
+  ['No lo había pensado',r=>r.n?`Es buen momento: todavía ${r.n===1?'te queda un año':`tienes ${r.n} años`} para cambiarlo.`:'Es buen momento: mientras antes lo veas, más opciones tienes.']]],
+ universidad:['¿Cómo pagarías los que faltan?',[
+  ['Yo seguiré trabajando',r=>`De tu sueldo saldrían cerca de ${mx(Math.round(r.falta*A.sem*alza()**r.n/(A.sems*6)/100)*100)} cada mes, durante toda la carrera, en pesos de ${YO+r.n}. ¿Y si un día no puedes trabajar?`],
+  ['Con un crédito',()=>'Entonces la carrera se termina de pagar después, con intereses.'],
+  ['Con una beca',()=>'Ojalá la consiga. ¿Y la parte que la beca no cubra?'],
+  ['Que elija otra',()=>`Puede ser una gran opción. ¿Quieres que lo decida ${nom()}, o el dinero?`],
+  ['No lo había pensado',r=>`Es buen momento: te ${r.n===1?'queda':'quedan'} ${pl(r.n,'año','años')}, y la fecha no se mueve.`]]]};
+
+QUIEN.salud=['¿De dónde saldría lo que falta?',[
+  ['De mi familia',()=>'¿Cuánto podrían darte, y por cuántos meses?'],
+  ['De una tarjeta',()=>'Entonces te recuperas y empiezas a pagar intereses.'],
+  ['Vendería algo',()=>'¿Qué venderías, y en cuántos días tendrías el dinero?'],
+  ['No lo había pensado',()=>'Es buen momento: hoy lo puedes decidir con calma.']]];
+
+QUIEN.falte=['¿Qué tendría que cambiar?',[
+  ['La casa',()=>'¿A dónde irían?'],
+  [()=>A.dep==='hijos'||A.dep==='ambos'?'La escuela':'Sus planes',()=>'¿Quién tomaría esa decisión?'],
+  ['Alguien trabajaría más',()=>'Justo cuando más falta haría su tiempo.'],
+  ['No lo había pensado',()=>'Es buen momento: hoy lo puedes decidir tú, con calma.']]];
+
+const Ma=t=>t[0].toUpperCase()+t.slice(1);
+// pantallas del resultado, en orden: el golpe, el hueco y la salida
+function pinta(p){
+  const re=T==='retiro',r=R=!re||A.mes>0?cuenta(T,0):null,ok=!!r&&r.falta<1e-6;
+  for(const x of['golpe','hueco','sin','salida'])$('p-'+x).hidden=x!==p;
+  $('otra').href='#'+T+'-1';$('apo').hidden=T!=='falte';$('pap').hidden=$('sia').hidden=T!=='falte'||p!=='salida';$('dp').hidden=!re||jub();
+  if(p==='golpe'){
+    if(T==='falte'){
+      const m=r.base*12,Q1=`${Ma(dep()[1])} ${vb('podría','podrían')} seguir igual`;
+      $('tit').textContent=ok?Q1+' todo el tiempo que tú quieres:':`El día que faltes, ${dep()[1]} ${vb('podría','podrían')} seguir igual durante`;
+      $('num').textContent=ok?pl(A.fan,'año','años'):dur(m);
+      $('cos').textContent=ok?'En la misma casa, con la misma vida.':m*30<1?'Hoy todo sale de ti, y no habría de dónde seguir.':`Con lo que ${les()} dejarías hoy.`;
+      $('fal').textContent=ok?'Ese tiempo ya está cubierto.':`Y tú quieres que no ${les()} falte nada por ${pl(A.fan,'año','años')}.`;
+      $('b1').textContent=ok?'¿Y ahora qué sigue?':'¿Y después?';$('b1').href=ok?'#salida':'#hueco';
+      return;
+    }
+    if(T==='salud'){
+      $('tit').textContent=A.paga==='yo'?'Una cuenta promedio de hospital privado es de cerca de':A.paga==='emp'?'Si te enfermas cuando ya no trabajes ahí, una cuenta promedio de hospital privado es de cerca de':`${A.paga==='pub'?'Te atienden sin cobrarte':'Tu seguro paga su parte del hospital'}, pero tu casa sigue costando. Tres meses de tu vida son`;
+      $('num').textContent=mx(hosp()?HOSP:A.gas*MESES);
+      $('cos').textContent=hosp()?'Y es el promedio. Hay cuentas mucho más altas.':A.paga==='gmm'?'Y falta tu deducible y tu coaseguro, si tu póliza los tiene.':'Y es solo tu vida de siempre, sin un gasto extra.';
+      $('fal').textContent=hosp()?(debe()?(A.sya?`Con lo que tienes, saldrías debiendo ${mx(debe())}.`:'Hoy tendrías que pedirlo todo prestado.')+' Y todavía no pagas los gastos de ese mes.':A.sya===HOSP?'La pagas, y te quedas en ceros.':`Sí la pagas. Te quedarían ${mx(A.sya-HOSP)}.`):A.sya>=A.gas*MESES?'Y sí los tienes.':A.sya?`Hoy tienes guardados ${mx(A.sya)}.`:'Hoy no tienes nada guardado para eso.';
+      $('b1').textContent='¿Y si paso tres meses sin trabajar?';$('b1').href='#hueco';
+    }else if(re){
+      const x=cosa(),n=(A.vida-A.ret)*A.fre,f=Math.floor(Math.min(n,A.ya/A.cu)+1e-9);
+      $('tit').textContent=`${x.tu}${x.f?'':' '+FRE[A.fre][1]}, de los ${A.ret} a los ${A.vida}, cuesta`;$('num').textContent=mx(n*A.cu);
+      $('cos').textContent=x.s;
+      $('fal').textContent=f>=n?'Para eso sí te alcanza. ¿Y para todo lo demás?':!f?x.n:x.u(A.ret+Math.floor((x.f?f:f-1)/A.fre));
+      $('b1').textContent='¿Y el resto de mi vida?';$('b1').href='#retiro-8';
+    }else{
+      const e=Math.floor(r.base+1e-9);
+      $('tit').textContent=`${pub()?`Que ${nom()} estudie en ${A.uni==='ipn'?'el Politécnico':'la UNAM'}`:`Pagar la universidad de ${nom()}`} a partir de ${YO+r.n}, que es cuando cumplirá 18 años, costaría cerca de`;$('num').textContent=mx(Math.round(A.sem*A.sems*alza()**r.n/1e4)*1e4);
+      $('cos').textContent=pub()?`Y eso que es pública. Es el total de la carrera: los ${mx(A.viv)} al mes que escribiste, sumados en ${A.sems} semestres y con los precios de ${YO+r.n}.`:'Y es solo la colegiatura. Sin libros, sin transporte, sin renta.';
+      $('fal').textContent=ok?'Y ya la tienes cubierta.':!r.base?`Hoy no tienes ${pub()?'cubierto':'pagado'} ni su primer día de clases.`:!e?'Con lo que tienes, no terminaría ni el primer semestre.':`Con lo que tienes, su último semestre ${pub()?'cubierto':'pagado'} sería el ${e}° de ${A.sems}.`;
+      $('b1').textContent=ok?'¿Y ahora qué sigue?':'¿Y los que faltan?';$('b1').href=ok?'#salida':'#hueco';
+    }
+    return;
+  }
+  if(p==='hueco'){
+    $('ht').textContent=T==='falte'?(ok?`${Ma(dep()[1])} ${vb('tiene','tienen')} cubierto ese tiempo.`:`${Ma(les())} faltarían ${durA(r.falta*12)}.`):T==='salud'?(!r.g?'Si te siguen pagando completo, tu casa sigue de pie.':ok?'Tu dinero aguanta los tres meses sin trabajar.':r.base*30<1?(A.paga==='yo'&&A.sya?'Después del hospital, no te queda ni para el primer día sin trabajar.':'Hoy no tienes cubierto ni el primer día sin trabajar.'):`${A.paga==='yo'?'Después del hospital, tu':'Tu'} dinero aguanta ${durD(r.base)} sin trabajar.`):!re?`A ${nom()} le faltan ${sem(Math.ceil(r.falta*10-1e-6)/10)} de ${pl(A.sems,'semestre','semestres')}`:ok?`Tu dinero alcanza hasta los ${A.vida}. La cuenta sale.`:r.base*12<1?`Tu dinero se acaba ${r.base?'el primer mes':'el primer día'}. Quieres vivir hasta los ${A.vida}.`:`Tu dinero se acaba a los ${edadEn(r.base*12)}. Quieres vivir hasta los ${A.vida}.`;
+    $('g0').innerHTML=cuadros(r);
+    for(const i of['qt','qs','qr'])$(i).hidden=ok;
+    $('qt').textContent=QUIEN[T][0];$('qs').innerHTML=ok?'':QUIEN[T][1].map((x,i)=>`<button type="button" data-q="${i}" aria-pressed="${i===quien}">${typeof x[0]==="function"?x[0]():x[0]}</button>`).join('');
+    $('qr').textContent=quien<0||ok?'':QUIEN[T][1][quien][1](r);
+    const im=T==='salud'&&A.paga==='pub';
+    $('b2').textContent=im?'¿Y si ya no tengo trabajo?':ok?'¿Y ahora qué sigue?':'¿Y qué puedo hacer?';$('b2').href=im?'#sin':'#salida';
+    return;
+  }
+  if(p==='sin'){
+    $('sn').textContent=mx(HOSP);
+    $('sf').textContent=!A.sya?'Hoy tendrías que pedirlo todo prestado.':A.sya<HOSP?`Con lo que tienes, te faltarían ${mx(HOSP-A.sya)}.`:A.sya===HOSP?'La pagas, y te quedas en ceros.':`Sí la pagas. Te quedarían ${mx(A.sya-HOSP)} para vivir.`;
+    return;
+  }
+  const fa=T==='falte',j=re&&jub()||fa;$('bm').hidden=ok||j;$('bj').hidden=ok||!j;
+  if(fa&&!ok){$('jn').hidden=false;$('jn').textContent=mx(r.falta*12*A.fmes);$('jt').textContent=`Para que ${vb('siga','sigan')} igual, ${les()} faltarían`;
+    $('jc').textContent='Juntarlo toma años. Un seguro de vida sirve para que esa cantidad exista desde antes. Cuánto cuesta depende de tu edad, tu salud y lo que elijas.'}
+  else if(j&&!ok){const x=Math.floor(A.ya/((A.vida-A.ret)*12)/100)*100;$('jn').hidden=!x;$('jn').textContent=mx(x)+' al mes';
+    $('jt').textContent=x?`Para que te alcance hasta los ${A.vida}, podrías gastar`:'Hoy no hay mucho ahorro que repartir';
+    $('jc').textContent=x?`Escribiste que necesitas ${mx(A.mes)}. Mientras antes lo ajustes, más te dura.`:'Lo que sí se puede revisar es tu pensión, tus gastos y cómo cuidar lo que tienes.'}
+  const s=$('ini'),paso=r.full>5000?500:100,v=+s.value;s.step=paso;s.max=Math.max(paso,Math.ceil(r.full/paso)*paso);s.value=Math.min(v,+s.max);
+  $('como').innerHTML=fa?`<li>Pones ${mx(A.fmes)} al mes, durante ${pl(A.fan,'año','años')}: ${mx(A.fmes*12*A.fan)}.</li><li>${Ma(les())} quedarían ${mx(A.fya)}.</li><li>Todo está a precios de hoy. Supone que el dinero que quede solo le empata a la inflación.</li><li>No incluye deudas, gastos funerarios, trámites, ni la pensión que pudiera dar el IMSS o el ISSSTE. Si la hay, faltaría menos.</li><li>Un seguro de vida paga según su contrato: tiene condiciones, plazos y exclusiones.</li>`:T==='salud'?`${A.paga==='pub'?`<li>Sin trabajo, la ley te da ocho semanas más de atención en el <a href="https://www.imss.gob.mx/node/101335" target="_blank" rel="noopener">IMSS</a>, si cotizaste al menos ocho semanas seguidas, y dos meses en el <a href="https://mley.mx/LISSSTE/articulo/43/" target="_blank" rel="noopener">ISSSTE</a>, con seis meses seguidos de trabajo. Si ya eres pensionado o pensionada, no aplica. Después también puedes contratar el IMSS por tu cuenta, si cumples sus requisitos.</li>`:''}${hosp()||A.paga==='pub'?`<li>Hospital: ${mx(HOSP)}, el costo promedio de una atención en hospital privado al primer trimestre de 2026, según la AMIS, <a href="https://www.publimetro.com.mx/noticias/2026/10/14/ni-se-te-ocurra-enfermarte-mas-de-100-mil-pesos-te-cuesta-el-hospital/" target="_blank" rel="noopener">citada por Publimetro</a>. Tu cuenta puede ser menor o mucho mayor.</li>`:''}<li>Un mes de tu vida: ${mx(A.gas)}${A.sue==='parte'?`, menos ${mx(A.rec)} que te seguirían pagando`:A.sue==='si'?', y te seguirían pagando completo':''}.</li><li>${hosp()?'Podrías juntar':'Tienes guardados'} ${mx(A.sya)}.${A.paga==='yo'?' Para ver cuánto aguantas, primero restamos el hospital.':A.paga==='emp'?' Para ver cuánto aguantas, suponemos que sigues en ese trabajo y su seguro paga el hospital.':''}</li><li>Usamos tres meses sin trabajar como ejemplo. Puede ser menos o más.</li>${ok?'':`<li>Para juntar lo que falta de esos tres meses en un año serían ${mx(sube(r.full))} al mes.</li>`}<li>Todo está a precios de hoy. No incluye rehabilitación, medicinas en casa${A.paga==='gmm'?', deducible ni coaseguro':' ni estudios'}.</li>`:re?`<li>${Ma(cosa().tu)}: ${mx(A.cu)} por ${mil((A.vida-A.ret)*A.fre)} ${cosa().f===365?'días':cosa().f?'meses':'veces'}, en pesos de hoy.</li><li>Un mes completo de tu vida: ${mx(A.mes)}${A.pen&&!jub()?`, menos ${mx(A.pen)} de pensión`:''}.</li><li>De los ${A.ret} a los ${A.vida} son ${pl(A.vida-A.ret,'año','años')}${A.vidaNS?`. Como no sabías hasta qué edad, usamos ${SINDATO}`:''}.</li><li>Tienes ${mx(A.ya)}${r.n?` y ${pl(r.n,'año','años')} para juntar el resto`:''}.</li>${ok||jub()?'':`<li>Para cubrirlo todo serían ${mx(sube(r.full))} al mes.</li>`}<li>Supone que tu dinero solo le empata a la inflación${jub()?'':', y que lo que guardas sube con ella cada año'}. Si rinde más, te alcanza para más; si rinde menos, para menos.</li><li>No incluye impuestos.</li>`
+   :`<li>${pub()?`${mx(A.viv)} al mes, o ${mx(A.sem)}`:mx(A.sem)} por semestre y ${pl(A.sems,'semestre','semestres')}: ${mx(A.sem*A.sems)} a precios de hoy.</li>${pub()?'<li>Supone que ese gasto sube 4% al año, igual que la inflación general.</li>':`<li>Supone que las colegiaturas suben 6% al año. Los servicios educativos han subido cerca de eso de 2024 a 2026, según el <a href="https://expansion.mx/economia/2026/07/17/educacion-privada-mexico-por-que-suben-colegiaturas-2026" target="_blank" rel="noopener">INEGI, citado por Expansión</a>.</li>`}<li>El costo que viste está en pesos de ${YO+r.n}.</li>${ok?'':`<li>Para cubrirlo todo serían ${mx(sube(r.full))} al mes.</li>`}<li>Supone inflación general de 4%, que tu ahorro solo le empata y que lo que guardas sube con ella cada año.</li><li>No incluye becas.</li>${UNI[A.uni]?`<li>${UNI[A.uni][2]}</li>`:''}`;
+  mueve();
+}
+function mueve(){
+  if(!R)return;const re=T==='retiro',ok=R.falta<1e-6,fa=T==='falte',j=re&&jub()||fa,c=ok||j?0:+$('ini').value,r=cuenta(T,c),tot=r.base+r.mas>=r.u-1e-6;
+  $('iv').textContent=mx(c)+' al mes';$('g1').innerHTML=cuadros(r);
+  $('ci').textContent=!c?'Mueve la barra.':T==='salud'?(tot?'En un año tendrías cubiertos los tres meses.':`En un año, tu dinero aguantaría ${durD(r.base+r.mas)} sin trabajar.`):tot?(re?`Te alcanza hasta los ${A.vida}.`:`${Ma(nom())} tendría ${pub()?'cubierta':'pagada'} toda la carrera.`):re?`Tu dinero llegaría hasta los ${edadEn(r.base*12+r.mas*12)}.`:`${Ma(nom())} tendría ${pub()?'cubiertos':'pagados'} ${sem(r.base+r.mas)} de ${pl(A.sems,'semestre','semestres')}.`;
+  $('es').textContent=!c?'No tienes que cubrirlo todo hoy. Solo empezar.':T==='salud'?({yo:'Eso es para tu casa. Para que el hospital no salga de tu bolsa hay otras opciones, y las podemos platicar.',emp:'Eso es para tu casa. Para el día que cambies de trabajo hay otras opciones, y las podemos platicar.',pub:'Eso es para tu casa. Para no depender solo de tener trabajo hay otras opciones, y las podemos platicar.',gmm:'Y de paso revisamos que tu seguro cubra lo que crees.'})[A.paga]:r.n>1?(re?`Si empiezas dentro de un año, pierdes cerca de ${dur(r.atraso<1?r.atraso:Math.round(r.atraso))}.`:`Si empiezas dentro de un año, son ${mx(c*12)} que ya no juntas.`):'';
+  $('wt').textContent=fa&&!ok?'¿Lo platicamos con calma?':T==='salud'&&ok&&debe()?'¿Vemos cómo pagarías el hospital?':T==='salud'&&ok&&A.paga==='pub'&&A.sya<HOSP?'¿Lo revisamos juntos?':ok?'Vas muy bien. ¿Lo revisamos juntos?':j?'¿Lo revisamos juntos?':'¿Lo empezamos juntos?';$('wt').style.marginTop=ok?'0':'32px';
+  const m='Hola, hice el simulador de Qué Tal Que. '+(fa?(ok?'Parece que los que quiero están cubiertos si un día falto. ¿Qué me conviene revisar?':`Quiero que ${dep()[3]} ${vb('esté','estén')} bien si un día falto. `):T==='salud'?(ok?(debe()?`Si me enfermo, ${A.paga==='emp'?'y ya no tengo el seguro de mi trabajo, ':''}no tengo cómo pagar un hospital privado. ¿Qué opciones tengo?`:'Parece que aguanto tres meses sin trabajar. ¿Qué me conviene revisar?'):R.base*30<1?'Si me enfermo y dejo de trabajar, hoy no tengo nada cubierto. ':`Si me enfermo y dejo de trabajar, mi dinero aguanta ${durD(R.base)}. `):re?(ok?`Parece que mi retiro${j?'':` a los ${A.ret}`} está cubierto. ¿Qué me conviene revisar?`:j?`Ya dejé de trabajar y ${R.base*12<1?'hoy no tengo ahorro para mis gastos':`mi dinero alcanza hasta mis ${edadEn(R.base*12)}`}. `:`Cuando deje de trabajar no quiero dejar de ${cosa().yo}, ${A.ya>=A.cu*A.fre*(A.vida-A.ret)?'y no me alcanza para todo lo demás':'y hoy no lo tengo asegurado'}. `):(ok?'Parece que la universidad ya está cubierta. ¿Qué me conviene revisar?':`Para la universidad me falta ${pub()?'cubrir':'pagar'} ${sem(Math.ceil(R.falta*10-1e-6)/10)} de ${pl(A.sems,'semestre','semestres')}. `))+(ok?'':c?`Podría empezar con ${mx(c)} al mes. ¿Qué opciones tengo?`:j?'¿Qué me conviene revisar?':'¿Por dónde empiezo?');
+  $('wl').href=`https://wa.me/${WA}?text=${encodeURIComponent(m)}`;
+}
+
+const campo=(k,t,l)=>`<div class="in${t==='t'?' t':''}">${t==='d'?'$':''}<input id="${k==='otra'?'otra2':k}" data-t="${t}" ${t==='t'?'maxlength="24"':'inputmode="numeric"'} autocomplete="off" aria-label="${esc(l)}" value="${A[k]==null||A[k+'NS']?'':t==='d'?A[k].toLocaleString('es-MX'):esc(A[k])}">${t==='n'?`<small>${/sems/.test(k)?'semestres':'años'}</small>`:''}</div>`;
+const publica=()=>`<span class="sub">Es pública: lo que cuesta es vivir mientras estudia. ¿Cuánto gastaría al mes?</span>${campo('viv','d','Gasto al mes mientras estudia')}<p class="help">Piensa en transporte, comida, libros y, si se muda, renta.</p>`;
+const extra=()=>A.uni==='otra'?otra():pub()?publica():'';
+const otra=()=>`<span class="sub">¿Cuánto cuesta cada semestre?</span>${campo('sem','d','Costo por semestre')}<span class="sub">¿Cuántos semestres son?</span>${campo('sems','n','Número de semestres')}`;
+const parte=()=>`<span class="sub">¿Cuánto te seguiría llegando al mes?</span>${campo('rec','d','Lo que te seguirían pagando al mes')}`;
+const chips=k=>`<div class="ch">${(k==='paga'||k==='sue'||k==='dep'?Object.entries(k==='paga'?PAGA:k==='dep'?DEP:SUE).map(([i,v])=>[i,v[0]]):k==='fre'?[365,52,12,1].map(i=>[i,FRE[i][0]]):Object.entries(COSA).map(([i,v])=>[i,v.c])).map(([i,v])=>`<button type="button" data-c="${i}" aria-pressed="${String(A[k])===String(i)}">${v}</button>`).join('')}</div><div id="ot">${k==='cosa'&&A.cosa==='otra'?campo('otra','t','¿Qué cosa?'):k==='sue'&&A.sue==='parte'?parte():''}</div>`;
+function pregunta(){
+  const x=Q[T][N-1];$('av').innerHTML=Q[T].slice(0,GOLPE[T]).map((_,i)=>`<i class="${i<N?'on':''}"></i>`).join('');
+  $('f').innerHTML=`<h2 id="pq" tabindex="-1" style="outline:none">${esc(x.q())}</h2>${x.h?`<p class="help">${typeof x.h==='function'?x.h():x.h}</p>`:''}${x.t==='c'?chips(x.k):x.t==='u'?`<div class="ch">${[...Object.entries(UNI).map(([k,v])=>[k,v[0]]),['otra','Otra']].map(([k,v])=>`<button type="button" data-u="${k}" aria-pressed="${A.uni===k}">${v}</button>`).join('')}</div><div id="ot">${extra()}</div>`:campo(x.k,x.t,x.q())}<p class="err" id="er" role="alert"></p><button class="btn">${N>=GOLPE[T]?'Ver':'Seguir'}</button>${ata(x)?`<button type="button" class="lk" id="ns">${ata(x)[0]}</button>`:''}${`<a class="lk" style="text-align:center;padding-top:10px" href="#${N>GOLPE[T]?'golpe':N>1?T+'-'+salta(N-1,-1):'inicio'}">Atrás</a>`}${x.p?`<p class="pie" style="color:var(--gris)">${x.p}</p>`:''}`;
+  const i=$('f').querySelector('input');(i||$('pq')).focus({preventScroll:true});
+}
+const TARDE=75; // desde esta edad de retiro, preguntamos antes de seguir
+function confirma(){
+  $('f').innerHTML=`<h2 id="pq" tabindex="-1" style="outline:none">¿Seguro que tu salud te dará para trabajar hasta los ${A.ret}?</h2><p class="help">Puede que sí. Pero no todo depende de tus ganas.</p><button type="button" class="btn" id="cam" style="margin-top:32px">Mejor cambio la edad</button><button type="button" class="lk" id="seg">Sí, hasta los ${A.ret}</button>`;
+  $('pq').focus({preventScroll:true});scrollTo(0,0);
+}
+function nadie(){
+  $('f').innerHTML=`<h2 id="pq" tabindex="-1" style="outline:none">Entonces esta no es tu prioridad hoy.</h2><p class="help">Si un día alguien cuenta contigo, aquí va a estar. Mientras, las otras fechas sí te tocan.</p><a class="btn" href="#inicio" style="margin-top:32px">Ver las otras</a><button type="button" class="lk" id="cam">Cambiar mi respuesta</button>`;
+  $('pq').focus({preventScroll:true});scrollTo(0,0);
+}
+const ata=x=>typeof x.s==='function'?x.s():x.s;
+const GOLPE={retiro:7,universidad:4,salud:4,falte:4};
+const listo=(t,n)=>Q[t].slice(0,n).every(x=>A[x.k]!=null&&(x.k!=='uni'||A.sem>0&&A.sems>0)&&(x.k!=='cosa'||x&&(A.cosa!=='otra'||A.otra))&&(x.k!=='dep'||A.dep!=='nadie')&&(x.k!=='sue'||A.sue!=='parte'||A.rec>0)&&!(x.e&&x.e(A[x.k])));
+const salta=(n,d)=>T==='retiro'&&n===5&&cosa().f?n+d:n; // la 5 es la frecuencia
+const sigue=()=>{location.hash=N===GOLPE[T]?'golpe':N===Q[T].length?'hueco':T+'-'+salta(N+1,1)};
+$('f').addEventListener('submit',e=>{e.preventDefault();const x=Q[T][N-1];let m='';
+  if(x.t==='c'){if(A[x.k]==null)m='Elige una opción.';else if(A[x.k]==='otra'){A.otra=$('otra2').value.trim();if(!A.otra)m='Escribe qué cosa.'}else if(x.k==='sue'&&A.sue==='parte'){const a=num($('rec').value);m=a?'':'Escribe cuánto te seguiría llegando.';if(a)A.rec=a}}
+  else if(x.t==='u'){if(!A.uni)m='Elige una opción.';else if(A.uni==='otra'){const a=num($('sem').value),b=num($('sems').value);m=!a?'Escribe cuánto cuesta cada semestre.':b<1||b>14?'Escribe de 1 a 14 semestres.':'';if(!m){A.sem=a;A.sems=b}}else if(pub()){const a=num($('viv').value);m=a?'':'Escribe cuánto gastaría al mes.';if(a){A.viv=a;A.sem=a*6;A.sems=9}}}
+  else{const v=$(x.k).value.trim();if(!v)m=x.t==='t'?'Escribe su nombre, o elige la opción de abajo.':ata(x)?'Escribe una cifra, o elige la opción de abajo.':'Escribe una cifra.';else{const y=x.t==='t'?v:num(v);m=x.e?x.e(y):'';if(!m){A[x.k]=y;delete A[x.k+'NS']}}}
+  $('er').textContent=m;if(!m){guarda();if(x.k==='ret'&&A.ret>=TARDE&&!jub())confirma();else if(A.dep==='nadie'&&x.k==='dep')nadie();else sigue()}});
+$('f').addEventListener('click',e=>{const x=Q[T][N-1],u=e.target.dataset.u,c=e.target.dataset.c;
+  if(e.target.id==='cam')pregunta();
+  else if(e.target.id==='seg')sigue();
+  else if(e.target.id==='ns'){const m=x.e?x.e(ata(x)[1]):'';if(m){$('er').textContent='Mejor escribe una edad. '+m;return}A[x.k]=ata(x)[1];if(x.k==='vida')A.vidaNS=1;guarda();sigue()}
+  else if(c){if(x.k==='sue'&&c!==A.sue)delete A.rec;if(x.k==='paga'&&c!==A.paga)delete A.sya;if(x.k==='cosa'&&c!==A.cosa){delete A.cu;delete A.fre;if(COSA[c].f)A.fre=COSA[c].f}A[x.k]=x.k==='fre'?+c:c;for(const b of $('f').querySelectorAll('[data-c]'))b.setAttribute('aria-pressed',b===e.target);$('er').textContent='';$('ot').innerHTML=c==='otra'?campo('otra','t','¿Qué cosa?'):c==='parte'?parte():'';if(c==='otra')$('otra2').focus();else if(c==='parte')$('rec').focus();guarda()}
+  else if(u){if(u!==A.uni){delete A.sem;delete A.sems;delete A.viv}A.uni=u;if(u!=='otra'&&!pub()){A.sem=UNI[u][1];A.sems=UNI[u][3]||9}$('ot').innerHTML=extra();for(const b of $('f').querySelectorAll('[data-u]'))b.setAttribute('aria-pressed',b===e.target);$('er').textContent='';if(u==='otra')$('sem').focus();else if(pub())$('viv').focus();guarda()}});
+const limpia=i=>{const d=i.dataset.t!=='n',s=i.value.replace(/\D/g,'').slice(0,d?10:3);i.value=s&&d?Number(s).toLocaleString('es-MX'):s};
+$('f').addEventListener('input',e=>{if(e.target.dataset.t!=='t')limpia(e.target)});
+$('qs').addEventListener('click',e=>{const i=e.target.dataset.q;if(i==null)return;quien=+i;for(const b of $('qs').children)b.setAttribute('aria-pressed',b===e.target);$('qr').textContent=QUIEN[T][1][quien][1](R);guarda()});
+$('ini').addEventListener('input',()=>{mueve();guarda()});
+$('pen').addEventListener('input',()=>{limpia($('pen'));A.pen=num($('pen').value);pinta('salida');guarda()});
+function ruta(){
+  const h=location.hash.slice(1),m=h.match(/^(retiro|universidad|salud|falte)-(\d)$/),pan=/^(golpe|hueco|sin|salida)$/.test(h)?h:'';let ver='inicio';
+  if(m&&Q[m[1]][m[2]-1]){if(T!==m[1]){quien=-1;$('ini').value=0}T=m[1];N=+m[2];while(N>1&&!listo(T,N-1))N--;ver='paso';pregunta()}
+  else if(pan&&T&&(pan!=='sin'||T==='salud'&&A.paga==='pub')&&listo(T,pan==='golpe'?GOLPE[T]:Q[T].length)){ver='resultado';pinta(pan)}
+  for(const s of document.querySelectorAll('main>section'))s.hidden=s.id!==ver;
+  document.body.classList.toggle('dark',ver==='resultado');scrollTo(0,0);
+  if(ver==='paso'){const i=$('f').querySelector('input');i&&i.focus({preventScroll:true})}
+  guarda();
+}
+// el visor de Claude bloquea los enlaces tel:, así que ahí copiamos el número. En un sitio propio, el enlace llama
+let av2t;
+const avisa=t=>{$('av2').textContent=t;$('av2').hidden=false;clearTimeout(av2t);av2t=setTimeout(()=>$('av2').hidden=true,7000)};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="tel:"]');if(!a||!window.claude)return;e.preventDefault();const n=a.textContent;
+  if(n==='911')return avisa('Marca 911 en tu teléfono.');
+  const no=()=>avisa(`Marca ${n} en tu teléfono.`);
+  try{navigator.clipboard.writeText(n.replace(/ /g,'')).then(()=>avisa(`Copiamos el ${n}. Pégalo en tu teléfono para llamar.`),no)}catch{no()}});
+const guarda=()=>window.claude?.hot?.snapshot(()=>({A,T,N,quien,c:$('ini').value}));
+const arranca=d=>{if(d&&d.A){A=d.A;if(A.cosa&&!COSA[A.cosa]){delete A.cosa;delete A.cu;delete A.fre}T=d.T;N=d.N;quien=d.quien;if(T&&listo(T,Q[T].length))$('ini').max=1e9;$('ini').value=d.c;if(A.pen)$('pen').value=A.pen.toLocaleString('es-MX')}addEventListener('hashchange',ruta);ruta()};
+window.claude?.hot?.ready?window.claude.hot.ready(arranca):arranca(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
