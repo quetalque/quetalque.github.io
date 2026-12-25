@@ -72,11 +72,12 @@ details ul{margin:0;padding-left:20px;font-size:15px}details li{margin-top:6px}d
 <p class="brand"><a href="#inicio"><b>¿</b>Qué tal que…?</a></p>
 <section id="inicio">
   <h1>Hay fechas que llegan aunque no estemos listos.</h1>
+  <div id="vol" hidden style="grid-column:1/-1;margin:4px 0 12px"><a class="btn" id="volb" style="margin-top:0"></a><button type="button" class="lk" id="bor">Borrar mis respuestas</button></div>
   <a class="op" href="#retiro-1"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 25h24M8 25a8 8 0 0 1 16 0M16 8v4M5.5 13.5l2.5 2.5M26.5 13.5L24 16"/></svg><span class="h">El día que deje de trabajar</span><span>¿Podré seguir haciendo lo que más me importa?</span></a>
   <a class="op" href="#universidad-1"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 7L3 13l13 6 13-6-13-6zM8 16v6c2 2.500 5 3.500 8 3.500s6-1 8-3.500v-6M29 13v8"/></svg><span class="h">El día que mi hijo entre a la universidad</span><span>¿Cuántos semestres tengo pagados?</span></a>
   <a class="op" href="#salud-1"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27S4 20 4 12a6.500 6.500 0 0 1 12-3.500A6.500 6.500 0 0 1 28 12c0 8-12 15-12 15zM8 15h4l2-4 3.500 7 2-3H24"/></svg><span class="h">El día que me enferme</span><span>¿Cuánto aguanto sin trabajar?</span></a>
   <a class="op" href="#falte-1"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15L16 5l12 10M7 13v14h18V13M16 23.500s-4-2.300-4-5a2.200 2.200 0 0 1 4-1.200 2.200 2.200 0 0 1 4 1.200c0 2.700-4 5-4 5z"/></svg><span class="h">El día que yo falte</span><span>¿Hasta cuándo seguirían igual los que quiero?</span></a>
-  <p class="help" style="margin-top:20px">No guardamos ni enviamos lo que escribas.</p>
+  <p class="help" style="margin-top:20px">No recibimos lo que escribes. Se queda en tu teléfono mientras tengas abierta esta página.</p>
 </section>
 <section id="paso" hidden><div class="av" id="av" aria-hidden="true"></div><form id="f" novalidate></form></section>
 <section id="resultado" hidden>
@@ -100,7 +101,7 @@ details ul{margin:0;padding-left:20px;font-size:15px}details li{margin-top:6px}d
       <p style="font-size:15px">Lo que te depositarían cada mes el IMSS, el ISSSTE o tu empresa. No repitas el Afore que ya contaste.</p></div></details>
     <details><summary>Quién está detrás de “¿Qué tal que…?”</summary>
       <p style="font-size:15px">“¿Qué tal que…?” es una campaña de Juan Luis Rodríguez, propietario de RodSal, firma de planeación patrimonial. Se dedica a seguros y planes de ahorro.</p>
-      <p style="font-size:15px">Esta página no guarda ni envía lo que escribes. Si decides mandar el WhatsApp, Juan Luis usará lo que compartas solo para platicar contigo. Si quieres que lo borre, escríbele a rodsal.asesoria@gmail.com.</p></details>
+      <p style="font-size:15px">Lo que escribes no nos llega. Se queda en tu teléfono mientras tengas abierta esta página, para que no empieces de cero si sales y regresas. Si decides mandar el WhatsApp, Juan Luis usará lo que compartas solo para platicar contigo. Si quieres que lo borre, escríbele a rodsal.asesoria@gmail.com.</p></details>
     <div class="ls"><a id="otra">Cambiar respuestas</a><a href="#inicio">Volver al inicio</a></div></div>
   <p class="pie" id="sia" hidden>¿Falleció un familiar y no sabes si te dejó un seguro de vida? La CONDUSEF <a href="https://www.condusef.gob.mx?p=contenido&amp;idc=2865&amp;idcat=4" target="_blank" rel="noopener" style="color:inherit;font-weight:700">lo busca gratis</a>.</p>
   <p class="pie" id="apo" hidden>¿Estás pasando por un momento difícil? No tienes que cargarlo a solas. Línea de la Vida: <a href="tel:8009112000" style="color:inherit;font-weight:700;white-space:nowrap">800 911 2000</a>. Es gratis y atienden las 24 horas. Si hay peligro en este momento, llama al <a href="tel:911" style="color:inherit;font-weight:700">911</a>.</p>
@@ -355,6 +356,8 @@ function ruta(){
   for(const s of document.querySelectorAll('main>section'))s.hidden=s.id!==ver;
   document.body.classList.toggle('dark',ver==='resultado');scrollTo(0,0);
   if(ver==='paso'){const i=$('f').querySelector('input');i&&i.focus({preventScroll:true})}
+  if(ver!=='inicio')H=h;
+  $('vol').hidden=!H||!Object.keys(A).length;$('volb').href='#'+H;$('volb').textContent=/-/.test(H)?'Seguir donde me quedé':'Volver a mi resultado';
   guarda();
 }
 // el visor de Claude bloquea los enlaces tel:, así que ahí copiamos el número. En un sitio propio, el enlace llama
@@ -364,8 +367,13 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="tel:"]'
   if(n==='911')return avisa('Marca 911 en tu teléfono.');
   const no=()=>avisa(`Marca ${n} en tu teléfono.`);
   try{navigator.clipboard.writeText(n.replace(/ /g,'')).then(()=>avisa(`Copiamos el ${n}. Pégalo en tu teléfono para llamar.`),no)}catch{no()}});
-const guarda=()=>window.claude?.hot?.snapshot(()=>({A,T,N,quien,c:$('ini').value}));
-const arranca=d=>{if(d&&d.A){A=d.A;if(A.cosa&&!COSA[A.cosa]){delete A.cosa;delete A.cu;delete A.fre}T=d.T;N=d.N;quien=d.quien;if(T&&listo(T,Q[T].length))$('ini').max=1e9;$('ini').value=d.c;if(A.pen)$('pen').value=A.pen.toLocaleString('es-MX')}addEventListener('hashchange',ruta);ruta()};
+// las respuestas viven solo en esta pestaña: así, quien abre un enlace y regresa no empieza de cero
+let H='';
+const foto=()=>({A,T,N,quien,c:$('ini').value,H});
+const guarda=()=>{window.claude?.hot?.snapshot(foto);try{sessionStorage.setItem('qtq',JSON.stringify(foto()))}catch{}};
+const previo=()=>{try{return JSON.parse(sessionStorage.getItem('qtq'))||{}}catch{return{}}};
+$('bor').addEventListener('click',()=>{A={};T='';N=0;H='';quien=-1;$('ini').value=0;$('pen').value='';guarda();ruta()});
+const arranca=d=>{if(!d||!d.A)d=previo();if(d.A){A=d.A;H=d.H||'';if(A.cosa&&!COSA[A.cosa]){delete A.cosa;delete A.cu;delete A.fre}T=d.T;N=d.N;quien=d.quien;if(T&&listo(T,Q[T].length))$('ini').max=1e9;$('ini').value=d.c;if(A.pen)$('pen').value=A.pen.toLocaleString('es-MX')}addEventListener('hashchange',ruta);ruta()};
 window.claude?.hot?.ready?window.claude.hot.ready(arranca):arranca(window.claude?.hot?.data??{});
 }
 </script>
