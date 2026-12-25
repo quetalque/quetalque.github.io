@@ -349,14 +349,18 @@ $('f').addEventListener('input',e=>{if(e.target.dataset.t!=='t')limpia(e.target)
 $('qs').addEventListener('click',e=>{const i=e.target.dataset.q;if(i==null)return;quien=+i;for(const b of $('qs').children)b.setAttribute('aria-pressed',b===e.target);$('qr').textContent=QUIEN[T][1][quien][1](R);guarda()});
 $('ini').addEventListener('input',()=>{mueve();guarda()});
 $('pen').addEventListener('input',()=>{limpia($('pen'));A.pen=num($('pen').value);pinta('salida');guarda()});
-function ruta(){
+// algunos navegadores, al dar «atrás», se saltan nuestras pantallas y caen en la dirección sin #.
+// CAM es el camino recorrido: con él regresamos un solo paso, o a donde estaba si venía de otro sitio
+let CAM=[];
+function ruta(e){
   const h=location.hash.slice(1),m=h.match(/^(retiro|universidad|salud|falte)-(\d)$/),pan=/^(golpe|hueco|sin|salida)$/.test(h)?h:'';let ver='inicio';
+  if(!h&&(e?CAM.length>1:CAM.length&&performance.getEntriesByType('navigation')[0]?.type==='back_forward')){if(e)CAM.pop();history.pushState(null,'','#'+CAM[CAM.length-1]);return ruta()}
   if(m&&Q[m[1]][m[2]-1]){if(T!==m[1]){quien=-1;$('ini').value=0}T=m[1];N=+m[2];while(N>1&&!listo(T,N-1))N--;ver='paso';pregunta()}
   else if(pan&&T&&(pan!=='sin'||T==='salud'&&A.paga==='pub')&&listo(T,pan==='golpe'?GOLPE[T]:Q[T].length)){ver='resultado';pinta(pan)}
   for(const s of document.querySelectorAll('main>section'))s.hidden=s.id!==ver;
   document.body.classList.toggle('dark',ver==='resultado');scrollTo(0,0);
   if(ver==='paso'){const i=$('f').querySelector('input');i&&i.focus({preventScroll:true})}
-  if(ver!=='inicio')H=h;
+  if(ver==='inicio')CAM=[];else{H=h;if(CAM[CAM.length-2]===h)CAM.pop();else if(CAM[CAM.length-1]!==h)CAM.push(h)}
   $('vol').hidden=!H||!Object.keys(A).length;$('volb').href='#'+H;$('volb').textContent=/-/.test(H)?'Seguir donde me quedé':'Volver a mi resultado';
   guarda();
 }
@@ -369,11 +373,11 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="tel:"]'
   try{navigator.clipboard.writeText(n.replace(/ /g,'')).then(()=>avisa(`Copiamos el ${n}. Pégalo en tu teléfono para llamar.`),no)}catch{no()}});
 // las respuestas viven solo en esta pestaña: así, quien abre un enlace y regresa no empieza de cero
 let H='';
-const foto=()=>({A,T,N,quien,c:$('ini').value,H});
+const foto=()=>({A,T,N,quien,c:$('ini').value,H,CAM});
 const guarda=()=>{window.claude?.hot?.snapshot(foto);try{sessionStorage.setItem('qtq',JSON.stringify(foto()))}catch{}};
 const previo=()=>{try{return JSON.parse(sessionStorage.getItem('qtq'))||{}}catch{return{}}};
-$('bor').addEventListener('click',()=>{A={};T='';N=0;H='';quien=-1;$('ini').value=0;$('pen').value='';guarda();ruta()});
-const arranca=d=>{if(!d||!d.A)d=previo();if(d.A){A=d.A;H=d.H||'';if(A.cosa&&!COSA[A.cosa]){delete A.cosa;delete A.cu;delete A.fre}T=d.T;N=d.N;quien=d.quien;if(T&&listo(T,Q[T].length))$('ini').max=1e9;$('ini').value=d.c;if(A.pen)$('pen').value=A.pen.toLocaleString('es-MX')}addEventListener('hashchange',ruta);ruta()};
+$('bor').addEventListener('click',()=>{A={};T='';N=0;H='';CAM=[];quien=-1;$('ini').value=0;$('pen').value='';guarda();ruta()});
+const arranca=d=>{if(!d||!d.A)d=previo();if(d.A){A=d.A;H=d.H||'';CAM=d.CAM||[];if(A.cosa&&!COSA[A.cosa]){delete A.cosa;delete A.cu;delete A.fre}T=d.T;N=d.N;quien=d.quien;if(T&&listo(T,Q[T].length))$('ini').max=1e9;$('ini').value=d.c;if(A.pen)$('pen').value=A.pen.toLocaleString('es-MX')}addEventListener('hashchange',ruta);ruta()};
 window.claude?.hot?.ready?window.claude.hot.ready(arranca):arranca(window.claude?.hot?.data??{});
 }
 </script>
