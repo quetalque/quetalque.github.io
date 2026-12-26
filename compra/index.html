@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mi compra">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icono.png">
+<title>Mi compra</title>
+<style>
+:root{--t:#1c2430;--m:#56606e;--l:#d9dee4;--f:#f2f4f6;--o:#6b5320;--b:#b3986a;--v:#1f6b45;--r:#a3341f}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:17px/1.45 -apple-system,system-ui,sans-serif;color:var(--t);background:#fff;-webkit-text-size-adjust:100%}
+main{max-width:620px;margin:auto;padding:max(18px,env(safe-area-inset-top)) 16px 190px}
+h1{font-size:27px;margin:0 0 2px}h2{font-size:19px;margin:26px 0 4px}
+.m{color:var(--m);font-size:15px}p{margin:6px 0}
+button,input,select,textarea{font:inherit;color:inherit}
+.b{min-height:48px;padding:10px 16px;border:1px solid var(--l);border-radius:12px;background:#fff;font-weight:600}
+.b.p{background:var(--o);border-color:var(--o);color:#fff}.b.a{width:100%}
+.ac{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.ac .b{flex:1 1 140px}
+input,select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--l);border-radius:12px;background:#fff;font-size:17px}
+label{display:block;font-size:15px;color:var(--m)}label input,label select{margin-top:4px;color:var(--t)}
+.it{border-top:1px solid var(--l)}.fi{display:flex;align-items:center;gap:6px}
+.ck{flex:none;width:52px;height:60px;border:0;background:none;padding:0}
+.ck i{display:grid;place-items:center;width:32px;height:32px;margin:auto;border:2px solid var(--b);border-radius:50%;font-style:normal;font-weight:700;color:#fff}
+.ya .ck i{background:var(--v);border-color:var(--v)}.ya .no b{text-decoration:line-through;color:var(--m)}
+.no{flex:1;min-width:0;min-height:60px;padding:8px 0;border:0;background:none;text-align:left}.no span{display:block}
+.no b{font-size:18px}.im{flex:none;font-weight:600}
+.de{padding:4px 0 18px 58px}.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mg{background:var(--f);border-radius:12px;padding:10px 14px;margin:12px 0}.mg b{color:var(--o)}
+.pr{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--l);font-size:16px}.pr:first-child{border:0}
+.ba{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--l);padding:12px 16px max(12px,env(safe-area-inset-bottom))}
+.ba>div{max-width:620px;margin:auto}.fa{color:var(--r);font-weight:600}.ok{color:var(--v);font-weight:600}
+.re{border-top:1px solid var(--l);padding:12px 0}
+dialog{width:min(560px,calc(100% - 24px));border:0;border-radius:18px;padding:20px;color:var(--t)}dialog::backdrop{background:#0007}
+dialog h2{margin-top:0}textarea{height:110px;font-size:14px}
+#av{position:fixed;left:16px;right:16px;bottom:190px;max-width:588px;margin:auto;background:var(--t);color:#fff;border-radius:12px;padding:13px 16px}
+</style>
+</head>
+<body>
+<main id="v"></main>
+<div class="ba"><div id="ba"></div></div>
+<dialog id="d"></dialog>
+<div id="av" role="status" hidden></div>
+<script>
+'use strict';
+/* Lista de compra que abre sin internet. Aquí no hay precios ni proveedores: llegan pegados por el dueño y se quedan en este teléfono. */
+const $=q=>document.querySelector(q),K='mi-compra',esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),
+r2=x=>Math.round(x*100)/100,num=x=>{const n=parseFloat(String(x??'').replace(',','.'));return isFinite(n)&&n>=0?n:0},
+$$=x=>'$'+r2(x).toLocaleString('es-MX',{minimumFractionDigits:r2(x)%1?2:0,maximumFractionDigits:2}),
+si=x=>String(x).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),
+b64=o=>{const u=new TextEncoder().encode(JSON.stringify(o));let s='';u.forEach(c=>s+=String.fromCharCode(c));return btoa(s)},
+de64=t=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t),c=>c.charCodeAt(0))));
+let S={x:null,L:[],id:''},ab=-1,q='',tm,listo=false;
+try{S=JSON.parse(localStorage.getItem(K))||S}catch{}
+const guarda=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch{aviso('Este teléfono no me dejó guardar. No cierres la página.')}};
+const aviso=t=>{$('#av').textContent=t;$('#av').hidden=false;clearTimeout(tm);tm=setTimeout(()=>$('#av').hidden=true,3500)};
+const pro=k=>S.x?.P.find(p=>p.k===k),un=(u,q)=>u==='kg'?`${q||0} kg`:`${q||0} ${num(q)===1?'pieza':'piezas'}`,cu=u=>u==='kg'?'el kilo':'c/u',
+imp=l=>r2(num(l.q)*num(l.c)),fe=t=>t?new Date(t).toLocaleString('es-MX',{day:'numeric',month:'long',hour:'numeric',minute:'2-digit'}):'';
+const merc=x=>x.some(l=>S.x?.Z?.[l.prov]==='m')?num(S.x?.est):0;
+function margen(p,c,u){if(!p?.p)return'<p class="m">No tengo tu precio de venta.</p>';const v=p.p;c=num(c);if(!c)return`Lo vendes a <b>${$$(v)}</b> ${cu(u)}. Pon a cuánto te lo dan para ver tu margen.`;const g=r2(v-c);return g<=0?`Lo vendes a <b>${$$(v)}</b> ${cu(u)}. <span class="fa">A ese costo no ganas nada.</span>`:`Lo vendes a <b>${$$(v)}</b> ${cu(u)}. Te quedan <b>${$$(g)}</b>, margen <b>${Math.round(g/v*100)}%</b>.`}
+const precios=(p,ult)=>p?.o?.length?p.o.map(([n,c,f])=>`<div class="pr"><span>${esc(n)}${f?` <span class="m">${esc(f.slice(8)+'/'+f.slice(5,7))}</span>`:''}</span><b>${$$(c)}</b></div>`).join(''):`<p class="m">Sin precios por proveedor.${ult?` Último costo: ${$$(ult)}.`:''}</p>`;
+function fila(l,i){const p=pro(l.k);return`<div class="it ${l.ya?'ya':''}"><div class="fi"><button class="ck" data-ya="${i}" aria-pressed="${!!l.ya}" aria-label="Ya compré ${esc(l.n)}"><i>${l.ya?'✓':''}</i></button><button class="no" data-ab="${i}" aria-expanded="${ab===i}"><b>${esc(l.n)}</b><span class="m">${un(l.u,l.q)}${num(l.c)?` a ${$$(l.c)}`:''}${l.prov?` · ${esc(l.prov)}`:''}</span></button><span class="im" id="i${i}">${imp(l)?$$(imp(l)):''}</span></div>${ab!==i?'':`<div class="de"><div class="g"><label>${l.u==='kg'?'Kilos':'Piezas'}<input inputmode="decimal" data-c="${i}|q" value="${esc(l.q)}"></label><label>Costo ${cu(l.u)}<input inputmode="decimal" data-c="${i}|c" value="${esc(l.c??'')}"></label></div><label style="margin-top:10px">Proveedor<select data-c="${i}|prov"><option value="">Sin elegir</option>${[...new Set([...Object.keys(S.x?.Z||{}),l.prov].filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es')).map(n=>`<option ${n===l.prov?'selected':''}>${esc(n)}</option>`).join('')}</select></label><div class="mg" id="mg">${margen(p,l.c,l.u)}</div>${precios(p,p?.c)}<div class="ac"><button class="b" data-des="${i}">${l.ok?'Dejar para después':'Sí lo voy a comprar'}</button><button class="b" data-qu="${i}">Quitar</button></div></div>`}</div>`}
+function res(){const w=si(q).trim();if(!w||!S.x)return'';const x=S.x.P.filter(p=>p.k===w||w.split(/\s+/).every(y=>si(p.n).includes(y))).sort((a,b)=>(b.k===w)-(a.k===w)||(b.o?.length||0)-(a.o?.length||0)).slice(0,6);
+return x.map(p=>{const en=S.L.some(l=>l.k===p.k);return`<div class="re"><b>${esc(p.n)}</b><div class="mg">${margen(p,p.c,p.u)}</div>${precios(p,p.c)}<div class="ac"><button class="b" data-mas="${esc(p.k)}" ${en?'disabled':''}>${en?'Ya está en tu lista':'Agregar a mi lista'}</button></div></div>`}).join('')+`<div class="re"><button class="b a" data-mas="">Agregar “${esc(q.trim())}” sin código</button></div>`}
+function pie(){const L=S.L.filter(l=>l.ok||l.ya),y=L.filter(l=>l.ya),f=L.filter(l=>!l.ya),t=x=>r2(x.reduce((a,l)=>a+imp(l),0)+merc(x)),pr=num(S.x?.pres);
+$('#ba').innerHTML=!S.L.length?'':`<div class="${f.length?'fa':'ok'}">${f.length?`Te falta${f.length===1?'':'n'} ${f.length}: ${esc(f.slice(0,4).map(l=>l.n).join(', '))}${f.length>4?` y ${f.length-4} más`:''}`:L.length?'Ya tienes todo lo de esta vuelta.':'Marca lo que vayas comprando.'}</div><div class="m">Llevas <b>${$$(t(y))}</b> de ${$$(t(L))}${pr?`. Traes ${$$(pr)}`:''}${merc(L)?`. Incluye ${$$(merc(L))} de estacionamiento`:''}.</div><div class="ac" style="margin-top:8px"><button class="b p" data-a="pasa" ${y.length?'':'disabled'}>Pasar mi compra al tablero (${y.length})</button></div>`}
+function pinta(){const a=S.L.map((l,i)=>[l,i]),s=a.filter(([l])=>l.ok||l.ya),d=a.filter(([l])=>!l.ok&&!l.ya),h=x=>x.map(([l,i])=>fila(l,i)).join('');
+$('#v').innerHTML=`<h1>Mi compra</h1><p class="m">${S.x?`Lista y precios: ${fe(S.x.t)}`:'Todavía no traes tu lista.'} <span id="off">${off()}</span></p>${S.x?`${s.length?`<h2>Voy a comprar (${s.length})</h2>${h(s)}`:''}${d.length?`<h2>Para después (${d.length})</h2>${h(d)}`:''}${a.length?'':'<p style="margin-top:20px">Tu lista está vacía. Busca un producto para agregarlo.</p>'}<h2>Ver un precio o agregar algo</h2><input id="q" type="search" placeholder="Producto o código" autocomplete="off" value="${esc(q)}"><div id="r">${res()}</div>`:`<p style="margin-top:20px">En tu tablero, abre el Cotizador, toca <b>“Llevar sin señal”</b> y luego trae la lista aquí.</p>`}<div class="ac" style="margin-top:28px"><button class="b ${S.x?'':'p'}" data-a="trae">Traer lista del tablero</button></div>`;pie()}
+const off=()=>listo?'<span class="ok">Lista para usarse sin internet.</span>':'Preparando para usarse sin internet…';
+const dia=x=>{$('#d').innerHTML=x;$('#d').open||$('#d').showModal()};
+function trae(){const p=S.L.filter(l=>l.ya).length;dia(`<h2>Traer lista del tablero</h2>${p?`<p class="fa">Tienes ${p} ${p===1?'producto comprado':'productos comprados'} sin quitar. Si traes otra lista, se borran de aquí.</p>`:''}<p>Ya que copiaste la lista en tu tablero, toca “Pegar”.</p><div class="ac"><button class="b p" data-a="pega">Pegar</button></div><p class="m" style="margin-top:14px">Si no funciona, mantén el dedo en el cuadro, elige Pegar y toca “Usar esta lista”.</p><textarea id="tx" aria-label="Lista copiada"></textarea><div class="ac"><button class="b" data-a="cierra">Cancelar</button><button class="b" data-a="usa">Usar esta lista</button></div>`)}
+function usa(t){const m=/DBL1\.([A-Za-z0-9+/=]+)/.exec(String(t).replace(/\s+/g,''));let x;try{x=de64(m[1]);if(x.v!==1||!Array.isArray(x.P)||!Array.isArray(x.L))throw 0}catch{aviso('Eso no es la lista de tu tablero. Vuelve a copiarla allá.');return}
+S={x:{t:x.t,pres:x.pres,est:x.est,Z:x.Z||{},P:x.P.map(([k,n,u,p,c,pz,o])=>({k,n,u,p,c,pz,o}))},L:x.L.map(([k,n,u,q,c,prov,ok])=>({k,n,u,q,c,prov,ok:!!ok,ya:false})),id:Date.now().toString(36)+Math.random().toString(36).slice(2,6)};if(S.L.length&&!S.L.some(l=>l.ok))S.L.forEach(l=>l.ok=true);ab=-1;q='';guarda();$('#d').close();pinta();scrollTo(0,0);aviso('Lista guardada en este teléfono')}
+function pasa(){const y=S.L.filter(l=>l.ya),f=y.filter(l=>!(num(l.q)>0)||!(num(l.c)>0));if(f.length){aviso(`Falta cantidad o costo en ${f.map(l=>l.n).join(', ')}.`);ab=S.L.indexOf(f[0]);pinta();return}
+const h=new Date(),t=`Mi compra del ${h.toLocaleDateString('es-MX',{day:'numeric',month:'long'})}\n${y.map(l=>`${l.n}: ${un(l.u,num(l.q))} a ${$$(l.c)}${l.prov?`, ${l.prov}`:''}`).join('\n')}\n\nDBC1.${b64({v:1,id:S.id,f:`${h.getFullYear()}-${String(h.getMonth()+1).padStart(2,'0')}-${String(h.getDate()).padStart(2,'0')}`,L:y.map(l=>[l.k,l.n,l.u,num(l.q),num(l.c),l.prov||''])})}`;
+dia(`<h2>Pasar mi compra al tablero</h2><p>1. Toca “Copiar”.</p><p>2. Cuando tengas señal, abre el Cotizador en tu tablero, toca <b>“Traer compra del celular”</b> y pega.</p><p>3. Ya que quede registrada, regresa y quita de aquí lo comprado.</p><div class="ac"><button class="b p" data-a="copia">Copiar</button></div><textarea id="tx" readonly aria-label="Tu compra">${esc(t)}</textarea><div class="ac"><button class="b" data-a="cierra">Cerrar</button><button class="b" data-a="limpia">Ya la pasé, quitarla</button></div>`)}
+document.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+if(d.ya){const l=S.L[+d.ya];l.ya=!l.ya;if(l.ya)l.ok=true;guarda();pinta()}
+else if(d.ab){ab=ab===+d.ab?-1:+d.ab;pinta()}
+else if(d.des){const l=S.L[+d.des];l.ok=!l.ok;if(!l.ok)l.ya=false;ab=-1;guarda();pinta()}
+else if(d.qu){S.L.splice(+d.qu,1);ab=-1;guarda();pinta()}
+else if(d.mas!=null){const p=pro(d.mas);S.L.push(p?{k:p.k,n:p.n,u:p.u,q:p.pz||'',c:p.c||'',prov:p.o?.[0]&&p.o.find(o=>o[1]===p.c)?.[0]||'',ok:true,ya:false}:{k:'',n:q.trim(),u:'kg',q:'',c:'',prov:'',ok:true,ya:false});q='';ab=S.L.length-1;guarda();pinta();$(`[data-c="${ab}|q"]`)?.focus()}
+else if(d.a==='trae')trae();else if(d.a==='cierra')$('#d').close();
+else if(d.a==='pega'){try{usa(await navigator.clipboard.readText())}catch{aviso('No pude pegar solo. Pégala en el cuadro.')}}
+else if(d.a==='usa')usa($('#tx').value);else if(d.a==='pasa')pasa();
+else if(d.a==='copia'){const x=$('#tx');try{await navigator.clipboard.writeText(x.value)}catch{x.focus();x.select();x.setSelectionRange(0,x.value.length);document.execCommand('copy')}aviso('Copiada')}
+else if(d.a==='limpia'){S.L=S.L.filter(l=>!l.ya);S.id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);ab=-1;guarda();$('#d').close();pinta();aviso('Listo, quité lo comprado')}});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='q'){q=t.value;$('#r').innerHTML=res();return}if(!t.dataset.c)return;const[i,k]=t.dataset.c.split('|'),l=S.L[+i];l[k]=t.value;if(k==='prov'){const o=pro(l.k)?.o?.find(x=>x[0]===t.value);if(o&&!l.ya)l.c=o[1];guarda();pinta();return}guarda();$('#i'+i).textContent=imp(l)?$$(imp(l)):'';$('#mg').innerHTML=margen(pro(l.k),l.c,l.u);pie()});
+pinta();navigator.storage?.persist?.().catch(()=>{});
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{listo=true;const o=$('#off');if(o)o.innerHTML=off()}).catch(()=>{const o=$('#off');if(o)o.textContent='Todavía no funciona sin internet: ábrela otra vez con señal.'});
+</script>
+</body>
+</html>
